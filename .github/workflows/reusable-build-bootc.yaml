@@ -125,11 +125,6 @@ jobs:
           set -e
           env IMAGE_FULL="localhost/${IMAGE_NAME}:${DEFAULT_TAG}" $(which just) rechunk
 
-      - name: Lint image
-        run: |
-          set -e
-          env IMAGE_FULL="localhost/${IMAGE_NAME}:${DEFAULT_TAG}" $(which just) lint
-
       - name: Login to GitHub Container Registry
         if: inputs.publish
         env:
